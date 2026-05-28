@@ -1,0 +1,22 @@
+pipeline {
+    agent any
+
+ stages {
+
+     stage('Build and Push') {
+    steps {
+        sh './build_push.sh'
+     }
+    }
+    
+    stage('Deploy to Kubernetes') {
+    steps {
+
+        sh '''
+        kubectl apply -f deployment.yml
+        kubectl apply -f service.yml
+        '''
+    }
+}
+  }
+}
