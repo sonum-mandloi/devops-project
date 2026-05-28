@@ -5,7 +5,11 @@ pipeline {
 
      stage('Build and Push') {
     steps {
-        sh './build_push.sh'
+          
+        sh '''
+        cd devops-project
+        ./build_push.sh
+        '''
      }
     }
     
@@ -13,6 +17,7 @@ pipeline {
     steps {
 
         sh '''
+        cd devops-project
         kubectl apply -f deployment.yml
         kubectl apply -f service.yml
         '''
