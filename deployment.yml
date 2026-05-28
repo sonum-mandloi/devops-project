@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: 
+  name: flask-app
+spec:
+  replicas: 1
+  selector: 
+    matchLabels:
+      app: app-flask
+  template:
+    metadata: 
+      labels: 
+        app: app-flask
+    spec:
+      containers:
+       - name: flask-app
+         image: sonu7873/flask-app:001
+         ports:
+         - containerPort: 5000    
+
